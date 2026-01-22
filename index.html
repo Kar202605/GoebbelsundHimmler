@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interaktives Arbeitsblatt – Joseph Goebbels & Heinrich Himmler (8. Klasse)</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --card2:#0f1730;
+      --text:#e9ecf7;
+      --muted:#b9c0dd;
+      --accent:#7dd3fc;
+      --ok:#34d399;
+      --bad:#fb7185;
+      --warn:#fbbf24;
+      --line:#2a3563;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, #1b2a5a 0%, var(--bg) 60%),
+                  radial-gradient(900px 600px at 90% 20%, #0f3b55 0%, var(--bg) 55%),
+                  var(--bg);
+      min-height:100vh;
+    }
+    header{
+      padding: 22px 18px 10px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1{
+      margin: 0 0 8px;
+      font-size: clamp(20px, 2.6vw, 30px);
+      letter-spacing: .2px;
+    }
+    .note{
+      margin: 0;
+      color: var(--muted);
+      line-height:1.45;
+      font-size: 14px;
+    }
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 18px 30px;
+    }
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin: 12px 0 14px;
+    }
+    .tabbtn{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition:.15s transform, .15s background;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .tabbtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .tabbtn.active{
+      border-color: rgba(125,211,252,.6);
+      box-shadow: 0 0 0 3px rgba(125,211,252,.15);
+      background: rgba(125,211,252,.10);
+    }
+    .page{ display:none; }
+    .page.active{ display:block; }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 980px){
+      .grid2{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2{
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .card h3{
+      margin: 12px 0 8px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .textblock{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 12px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .textblock p{ margin: 0 0 10px; }
+    .textblock p:last-child{ margin-bottom:0; }
+
+    .qblock{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.16);
+    }
+    .q{
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      margin: 10px 0;
+    }
+    .q .qtitle{
+      margin: 0 0 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .opts{
+      display:grid;
+      gap: 8px;
+    }
+    .opt{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      user-select:none;
+      transition:.12s transform, .12s background, .12s border-color;
+    }
+    .opt:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); }
+    .opt.selected{ border-color: rgba(125,211,252,.65); box-shadow: 0 0 0 3px rgba(125,211,252,.12); }
+    .opt input{ accent-color: var(--accent); }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 10px;
+    }
+    button{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 700;
+      transition:.12s transform, .12s background;
+    }
+    button:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .pill.ok{ border-color: rgba(52,211,153,.5); color: #baf7df; }
+    .pill.bad{ border-color: rgba(251,113,133,.55); color: #ffd1da; }
+    .pill.warn{ border-color: rgba(251,191,36,.55); color: #ffe8b0; }
+
+    .shortans{
+      width:100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      font-size: 14px;
+    }
+
+    /* Matching */
+    .match-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 980px){
+      .match-wrap{ grid-template-columns: 1fr; }
+    }
+    .match-col{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .match-item{
+      padding: 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      margin: 8px 0;
+    }
+    .match-item .label{
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    select{
+      width:100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+    }
+    option{ background:#0b1020; }
+
+    /* Timeline */
+    .timeline{
+      position:relative;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+    }
+    .tl-row{
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      margin: 10px 0;
+      align-items:center;
+    }
+    .year{
+      font-family: var(--mono);
+      width:100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+    }
+    .event{
+      width:100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+    }
+    .small{
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 8px 0 0;
+    }
+
+    /* Drag & Drop statements */
+    .statements{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stmt{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 10px 12px;
+      width: min(520px, 100%);
+      cursor: grab;
+      user-select:none;
+    }
+    .stmt:active{ cursor:grabbing; }
+    .table2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px){
+      .table2{ grid-template-columns: 1fr; }
+    }
+    .dropzone{
+      border: 2px dashed rgba(125,211,252,.35);
+      background: rgba(125,211,252,.06);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 220px;
+    }
+    .dz-title{
+      font-weight: 900;
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .dz-items{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .dz-items .stmt{
+      width:100%;
+      cursor: grab;
+      background: rgba(0,0,0,.18);
+    }
+    .footer-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 12px;
+    }
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.12);
+      margin: 14px 0;
+    }
+    .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Interaktives Arbeitsblatt: Joseph Goebbels & Heinrich Himmler</h1>
+  <p class="note">
+    Dieses Material dient der kritischen historischen Aufklärung über Täterrollen im Nationalsozialismus.
+    Es geht um Propaganda, Machtstrukturen und Verantwortung für Verbrechen – nicht um Bewunderung.
+  </p>
+
+  <div class="tabs" role="tablist" aria-label="Seiten">
+    <button class="tabbtn active" data-page="p1" role="tab" aria-selected="true">Seite 1 – Überblick & Aufgaben</button>
+    <button class="tabbtn" data-page="p2" role="tab" aria-selected="false">Seite 2 – Biographie & Zeitstrahl</button>
+    <button class="tabbtn" data-page="p3" role="tab" aria-selected="false">Seite 3 – Aussagen zuordnen</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PAGE 1 -->
+  <section id="p1" class="page active" role="tabpanel">
+    <div class="grid2">
+
+      <!-- Goebbels overview -->
+      <article class="card">
+        <h2>Text A: Joseph Goebbels (allgemein)</h2>
+        <div class="textblock" id="text-goebbels">
+          <p>
+            Joseph Goebbels (1897–1945) war einer der wichtigsten Propagandisten des nationalsozialistischen Staates.
+            Er war kein militärischer Befehlshaber, sondern nutzte vor allem Worte, Bilder und Medien, um Menschen zu beeinflussen.
+            1933 wurde er zum <b>Reichsminister für Volksaufklärung und Propaganda</b> ernannt. Von da an kontrollierte sein Ministerium
+            viele Bereiche von Presse, Rundfunk, Film, Theater und Kulturveranstaltungen.
+          </p>
+          <p>
+            Goebbels sah Propaganda als Werkzeug, um Zustimmung zu erzeugen und Kritik zu unterdrücken. Er verbreitete ein Weltbild,
+            das „Feindbilder“ aufbaute. Dazu gehörte auch eine aggressive antisemitische Hetze, die Gewalt und Ausgrenzung vorbereitete
+            und rechtfertigen sollte. Propaganda wurde nicht nur in Nachrichten eingesetzt, sondern auch in Plakaten, Wochenschauen,
+            Schulmaterialien und großen Massenveranstaltungen.
+          </p>
+          <p>
+            Ein bekanntes Beispiel ist die Rede im Berliner Sportpalast am <b>18. Februar 1943</b>. Dort rief er zum
+            <b>„totalen Krieg“</b> auf und wollte die Bevölkerung nach der Niederlage von Stalingrad auf weiteres Durchhalten einschwören.
+            Er inszenierte Zustimmung, indem er ein ausgewähltes Publikum ansprach und starke Gefühle (Angst, Wut, Stolz) auslöste.
+          </p>
+          <p>
+            Goebbels blieb bis zum Ende des Krieges eng an Adolf Hitler gebunden und stellte Loyalität über jede Verantwortung gegenüber
+            den Menschen. Als das „Dritte Reich“ zusammenbrach, hielt er sich in Berlin auf. Am <b>1. Mai 1945</b> nahm er sich
+            das Leben; zuvor wurden in der Familie Goebbels die <b>sechs Kinder</b> getötet. Seine Rolle zeigt, wie gefährlich gezielte
+            Manipulation sein kann, wenn Medienmacht, Ideologie und Gewalt zusammenwirken.
+          </p>
+        </div>
+
+        <div class="qblock">
+          <h3>Quiz zu Text A – 5 Multiple-Choice-Fragen</h3>
+          <div id="mcq-goebbels"></div>
+
+          <div class="divider"></div>
+
+          <h3>Quiz zu Text A – 3 Fragen zum Hineintippen</h3>
+          <div id="sa-goebbels"></div>
+        </div>
+      </article>
+
+      <!-- Himmler overview -->
+      <article class="card">
+        <h2>Text B: Heinrich Himmler (allgemein)</h2>
+        <div class="textblock" id="text-himmler">
+          <p>
+            Heinrich Himmler (1900–1945) war einer der mächtigsten Funktionäre im nationalsozialistischen Herrschaftssystem.
+            Er formte die <b>SS</b> zu einer Organisation, die nicht nur Schutztruppe der Partei war, sondern ein zentraler Teil von
+            Überwachung, Terror und Massenverbrechen wurde. 1929 wurde er <b>Reichsführer-SS</b> und baute die SS stark aus.
+          </p>
+          <p>
+            Unter seiner Leitung entstand ein Netz aus Polizei- und Geheimdienststrukturen. Besonders wichtig waren die Verbindung zur
+            politischen Polizei und die Kontrolle über Verfolgung und Haft. In den Lagern wurden Menschen entrechtet, ausgebeutet und
+            ermordet. Himmler trug zentrale Verantwortung für die Umsetzung der nationalsozialistischen Rassenpolitik und für den
+            Holocaust. Seine Macht wuchs auch, weil er die SS als „Staat im Staat“ organisierte.
+          </p>
+          <p>
+            Am <b>17. Juni 1936</b> wurde Himmler <b>Chef der Deutschen Polizei</b>. Damit konnten Polizei und SS enger zusammenarbeiten.
+            Später erhielt er weitere Ämter: Ab <b>1943</b> war er <b>Reichsinnenminister</b>. Diese Positionen stärkten seine Kontrolle
+            über Überwachung, Verfolgung und Zwang.
+          </p>
+          <p>
+            Gegen Kriegsende versuchte Himmler, sich aus der Verantwortung zu ziehen und Kontakte zu den Westalliierten zu knüpfen.
+            Nach der Niederlage wurde er festgenommen. Am <b>23. Mai 1945</b> tötete er sich selbst mit einer <b>Zyankalikapsel</b>.
+            Seine Biographie zeigt, wie Verwaltungs- und Polizeimacht zur Durchführung systematischer Verbrechen missbraucht werden kann.
+          </p>
+        </div>
+
+        <div class="qblock">
+          <h3>Quiz zu Text B – 5 Multiple-Choice-Fragen</h3>
+          <div id="mcq-himmler"></div>
+
+          <div class="divider"></div>
+
+          <h3>Quiz zu Text B – 3 Fragen zum Hineintippen</h3>
+          <div id="sa-himmler"></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Zusatzaufgabe: Satzanfänge und Satzenden verbinden (7 Paare)</h2>
+      <p class="note">Wähle zu jedem Satzanfang genau ein passendes Satzende aus. Keine Lösungshinweise – nutze die Texte.</p>
+      <div class="match-wrap">
+        <div class="match-col">
+          <h3 style="margin:0 0 8px;">Satzanfänge</h3>
+          <div id="match-starts"></div>
+        </div>
+        <div class="match-col">
+          <h3 style="margin:0 0 8px;">Satzenden</h3>
+          <div id="match-ends"></div>
+          <p class="small">Tipp zur Bedienung: In jedem Feld ein Ende auswählen.</p>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="match-check">Verbinden prüfen</button>
+        <button id="match-reset">Zurücksetzen</button>
+        <span id="match-status" class="pill">Noch nicht geprüft.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="p2" class="page" role="tabpanel">
+    <div class="grid2">
+      <article class="card">
+        <h2>Biographie A: Joseph Goebbels</h2>
+        <div class="textblock" id="bio-goebbels">
+          <p>
+            Joseph Goebbels wurde <b>1897</b> in <b>Rheydt</b> geboren. Er studierte und promovierte und suchte danach einen Weg in die Politik.
+            In den 1920er-Jahren stieg er in der NSDAP auf und wurde <b>1926</b> <b>Gauleiter von Berlin</b>. Damit leitete er die Partei-Arbeit
+            in der Hauptstadt und nutzte Reden, Zeitungen und Veranstaltungen, um Anhänger zu gewinnen.
+          </p>
+          <p>
+            Nach der Machtübernahme wurde Goebbels <b>1933</b> <b>Reichsminister für Volksaufklärung und Propaganda</b>.
+            Er steuerte die öffentliche Darstellung des Regimes über <b>Presse, Rundfunk und Film</b> und organisierte große Inszenierungen.
+            Ein zentrales Ereignis war die Sportpalast-Rede am <b>18. Februar 1943</b>, in der er den <b>„totalen Krieg“</b> forderte.
+          </p>
+          <p>
+            In den letzten Kriegstagen hielt er sich in <b>Berlin</b> im Umfeld der Reichsführung auf. Nach dem Tod Hitlers wurde er für sehr kurze Zeit
+            politisch an die Spitze gestellt. Am <b>1. Mai 1945</b> beging er Selbstmord; in der Familie wurden zuvor <b>sechs Kinder</b> getötet.
+          </p>
+        </div>
+
+        <h3>Zeitstrahl A (7 Einträge)</h3>
+        <p class="note">Trage Jahreszahl und passende Information aus dem Text ein.</p>
+        <div class="timeline" id="tl-goebbels"></div>
+        <div class="footer-actions">
+          <button id="tl-check-goebbels">Zeitstrahl prüfen</button>
+          <button id="tl-reset-goebbels">Zurücksetzen</button>
+          <span id="tl-status-goebbels" class="pill">Noch nicht geprüft.</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Biographie B: Heinrich Himmler</h2>
+        <div class="textblock" id="bio-himmler">
+          <p>
+            Heinrich Himmler wurde <b>1900</b> in <b>München</b> geboren. Er fand früh Anschluss an nationalistische und antidemokratische Kreise.
+            In der NSDAP machte er Karriere und wurde <b>1929</b> <b>Reichsführer-SS</b>. Unter seiner Führung wuchs die SS stark an und erhielt
+            immer mehr Aufgaben in Überwachung und Gewaltpolitik.
+          </p>
+          <p>
+            Ein entscheidender Schritt war die Ernennung zum <b>Chef der Deutschen Polizei</b> am <b>17. Juni 1936</b>.
+            Dadurch wurden Polizei und SS enger verbunden. Himmler ließ ein System aus Geheimdienst, Polizei und Lagerorganisation ausbauen.
+            Ab <b>1943</b> war er zusätzlich <b>Reichsinnenminister</b> – ein weiteres Machtamt innerhalb des Staates.
+          </p>
+          <p>
+            Gegen Ende des Krieges versuchte er, Kontakte zu den Westalliierten herzustellen, um sich zu retten. Nach der Niederlage wurde er gefasst.
+            Am <b>23. Mai 1945</b> nahm er sich das Leben, indem er eine <b>Zyankalikapsel</b> zerbiss.
+          </p>
+        </div>
+
+        <h3>Zeitstrahl B (7 Einträge)</h3>
+        <p class="note">Trage Jahreszahl und passende Information aus dem Text ein.</p>
+        <div class="timeline" id="tl-himmler"></div>
+        <div class="footer-actions">
+          <button id="tl-check-himmler">Zeitstrahl prüfen</button>
+          <button id="tl-reset-himmler">Zurücksetzen</button>
+          <span id="tl-status-himmler" class="pill">Noch nicht geprüft.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="p3" class="page" role="tabpanel">
+    <div class="card">
+      <h2>Aussagen zuordnen (ohne Namen)</h2>
+      <p class="note">
+        Unten stehen 16 Aussagen (gemischt). Ziehe jede Aussage in die passende Spalte.
+        <span class="kbd">Drag & Drop</span> (am Handy: lange drücken und ziehen).
+      </p>
+
+      <h3>Aussagen</h3>
+      <div id="stmt-pool" class="statements" aria-label="Aussagen-Pool"></div>
+
+      <div class="table2" aria-label="Zuordnungstabelle">
+        <div class="dropzone" data-zone="goebbels" aria-label="Spalte Joseph Goebbels">
+          <div class="dz-title">Joseph Goebbels</div>
+          <div class="dz-items" id="zone-goebbels"></div>
+        </div>
+        <div class="dropzone" data-zone="himmler" aria-label="Spalte Heinrich Himmler">
+          <div class="dz-title">Heinrich Himmler</div>
+          <div class="dz-items" id="zone-himmler"></div>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button id="stmt-check">Zuordnung prüfen</button>
+        <button id="stmt-reset">Zurücksetzen</button>
+        <span id="stmt-status" class="pill">Noch nicht geprüft.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ========= Helpers ========= */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+function norm(s){
+  return (s ?? "")
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replaceAll("ß","ss")
+    .replace(/[’'´`]/g,"")
+    .replace(/\s+/g," ");
+}
+function setPill(el, kind, text){
+  el.classList.remove("ok","bad","warn");
+  if(kind) el.classList.add(kind);
+  el.textContent = text;
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* ========= Tabs ========= */
+$$(".tabbtn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    $$(".tabbtn").forEach(b=>{ b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected","true");
+    const id = btn.dataset.page;
+    $$(".page").forEach(p=>p.classList.remove("active"));
+    $("#"+id).classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+/* ========= MCQ + Short Answer Data ========= */
+const MCQ = {
+  goebbels: [
+    {
+      q:"Welche Funktion erhielt er 1933?",
+      options:[
+        "Reichsminister für Volksaufklärung und Propaganda",
+        "Oberbefehlshaber der Wehrmacht",
+        "Reichsbankpräsident",
+        "Chef der Deutschen Polizei"
+      ],
+      correct:0
+    },
+    {
+      q:"Welche Medienbereiche steuerte sein Ministerium besonders?",
+      options:[
+        "Presse, Rundfunk und Film",
+        "Nur die Landwirtschaft",
+        "Ausschließlich die Armeeplanung",
+        "Nur internationale Handelsverträge"
+      ],
+      correct:0
+    },
+    {
+      q:"Wann hielt er die Sportpalast-Rede zum „totalen Krieg“?",
+      options:[
+        "18. Februar 1943",
+        "9. November 1923",
+        "1. September 1939",
+        "8. Mai 1945"
+      ],
+      correct:0
+    },
+    {
+      q:"Wozu rief er in dieser Rede auf?",
+      options:[
+        "zur Intensivierung des „totalen Krieges“",
+        "zu einer sofortigen demokratischen Neuwahl",
+        "zur Abschaffung aller Propaganda",
+        "zu einem Generalstreik gegen den Krieg"
+      ],
+      correct:0
+    },
+    {
+      q:"Was geschah am 1. Mai 1945 in Bezug auf ihn?",
+      options:[
+        "Er nahm sich das Leben.",
+        "Er wurde Reichspräsident der Bundesrepublik.",
+        "Er erhielt den Friedensnobelpreis.",
+        "Er gründete eine neue Partei in München."
+      ],
+      correct:0
+    }
+  ],
+  himmler: [
+    {
+      q:"Welche Organisation baute er besonders aus?",
+      options:[
+        "die SS",
+        "die Bundeswehr",
+        "die EU-Kommission",
+        "die UNO-Friedenstruppen"
+      ],
+      correct:0
+    },
+    {
+      q:"Welches Amt hatte er ab 1929?",
+      options:[
+        "Reichsführer-SS",
+        "Reichsminister für Propaganda",
+        "Reichskanzler",
+        "Außenminister"
+      ],
+      correct:0
+    },
+    {
+      q:"Wann wurde er Chef der Deutschen Polizei?",
+      options:[
+        "17. Juni 1936",
+        "18. Februar 1943",
+        "30. Januar 1933",
+        "23. Mai 1945"
+      ],
+      correct:0
+    },
+    {
+      q:"Welches zusätzliche Amt hatte er ab 1943?",
+      options:[
+        "Reichsinnenminister",
+        "Gauleiter von Berlin",
+        "Reichsbankpräsident",
+        "Kulturminister von Preußen"
+      ],
+      correct:0
+    },
+    {
+      q:"Wie starb er am 23. Mai 1945?",
+      options:[
+        "durch eine Zyankalikapsel",
+        "im Luftkampf über Berlin",
+        "durch einen Unfall bei einer Parade",
+        "an einer Krankheit im Jahr 1960"
+      ],
+      correct:0
+    }
+  ]
+};
+
+const ShortAnswer = {
+  goebbels: [
+    { q:"In welcher Stadt wurde er geboren?", answers:["rheydt"] },
+    { q:"Wie viele Kinder wurden in der Familie vor dem Suizid getötet?", answers:["sechs","6"] },
+    { q:"Wie heißt die Rede/Parole, zu der er am 18. Februar 1943 aufrief? (zwei Wörter)", answers:["totaler krieg"] }
+  ],
+  himmler: [
+    { q:"In welcher Stadt wurde er geboren?", answers:["muenchen","munchen","münchen"] },
+    { q:"Welches Amt erhielt er am 17. Juni 1936?", answers:["chef der deutschen polizei"] },
+    { q:"Mit welchem Gift nahm er sich am 23. Mai 1945 das Leben?", answers:["zyankali","zyankalikapsel","zyanid","cyanid","cyanidkapsel"] }
+  ]
+};
+
+/* ========= Render MCQ ========= */
+function renderMCQ(targetId, key){
+  const root = $("#"+targetId);
+  root.innerHTML = "";
+  MCQ[key].forEach((item, idx)=>{
+    const qEl = document.createElement("div");
+    qEl.className = "q";
+    qEl.innerHTML = `
+      <div class="qtitle">${idx+1}. ${item.q}</div>
+      <div class="opts"></div>
+      <div class="actions">
+        <button type="button" class="check">Antwort prüfen</button>
+        <button type="button" class="reset">Auswahl löschen</button>
+        <span class="pill status">Noch nicht geprüft.</span>
+      </div>
+    `;
+    const opts = $(".opts", qEl);
+    item.options.forEach((optText, oIdx)=>{
+      const opt = document.createElement("label");
+      opt.className = "opt";
+      opt.innerHTML = `
+        <input type="radio" name="${targetId}-q${idx}" value="${oIdx}" />
+        <span>${optText}</span>
+      `;
+      opt.addEventListener("click", ()=>{
+        $$(".opt", qEl).forEach(x=>x.classList.remove("selected"));
+        opt.classList.add("selected");
+      });
+      opts.appendChild(opt);
+    });
+
+    const status = $(".status", qEl);
+    $(".check", qEl).addEventListener("click", ()=>{
+      const chosen = $(`input[name="${targetId}-q${idx}"]:checked`, qEl);
+      if(!chosen){
+        setPill(status, "warn", "Bitte eine Antwort auswählen.");
+        return;
+      }
+      const ok = Number(chosen.value) === item.correct;
+      setPill(status, ok ? "ok" : "bad", ok ? "Richtig." : "Falsch.");
+    });
+
+    $(".reset", qEl).addEventListener("click", ()=>{
+      $$(`input[name="${targetId}-q${idx}"]`, qEl).forEach(i=>i.checked=false);
+      $$(".opt", qEl).forEach(x=>x.classList.remove("selected"));
+      setPill(status, null, "Noch nicht geprüft.");
+    });
+
+    root.appendChild(qEl);
+  });
+}
+
+/* ========= Render Short Answers ========= */
+function renderSA(targetId, key){
+  const root = $("#"+targetId);
+  root.innerHTML = "";
+  ShortAnswer[key].forEach((item, idx)=>{
+    const qEl = document.createElement("div");
+    qEl.className = "q";
+    qEl.innerHTML = `
+      <div class="qtitle">${idx+1}. ${item.q}</div>
+      <input class="shortans" type="text" aria-label="Antwort eingeben" />
+      <div class="actions">
+        <button type="button" class="check">Antwort prüfen</button>
+        <button type="button" class="reset">Feld leeren</button>
+        <span class="pill status">Noch nicht geprüft.</span>
+      </div>
+    `;
+    const inp = $(".shortans", qEl);
+    const status = $(".status", qEl);
+
+    $(".check", qEl).addEventListener("click", ()=>{
+      const v = norm(inp.value);
+      if(!v){
+        setPill(status, "warn", "Bitte eine Antwort eingeben.");
+        return;
+      }
+      const ok = item.answers.map(norm).includes(v);
+      setPill(status, ok ? "ok" : "bad", ok ? "Richtig." : "Falsch.");
+    });
+
+    $(".reset", qEl).addEventListener("click", ()=>{
+      inp.value = "";
+      setPill(status, null, "Noch nicht geprüft.");
+    });
+
+    root.appendChild(qEl);
+  });
+}
+
+/* ========= Matching (7 pairs) ========= */
+const matchPairs = [
+  { start:"Propaganda sollte im NS-Staat", end:"Zustimmung erzeugen und Kritik unterdrücken." },
+  { start:"Das Propagandaministerium kontrollierte besonders", end:"Presse, Rundfunk und Film." },
+  { start:"Die Sportpalast-Rede vom 18. Februar 1943 zielte darauf,", end:"die Bevölkerung für den „totalen Krieg“ zu mobilisieren." },
+  { start:"Die SS entwickelte sich unter der Führung Himmlers", end:"zu einem Machtinstrument für Überwachung und Terror." },
+  { start:"Die Ernennung zum Chef der Deutschen Polizei 1936 bedeutete,", end:"dass Polizei und SS enger zusammenarbeiteten." },
+  { start:"Beide trugen zur Stabilisierung der Diktatur bei, indem sie", end:"Manipulation und Gewaltstrukturen unterstützten." },
+  { start:"Das Ende 1945 zeigt, wie Verantwortung verdrängt wurde:", end:"beide nahmen sich in den letzten Kriegswochen das Leben." }
+];
+
+function renderMatching(){
+  const startsRoot = $("#match-starts");
+  const endsRoot = $("#match-ends");
+  startsRoot.innerHTML = "";
+  endsRoot.innerHTML = "";
+
+  const ends = shuffle(matchPairs.map(p=>p.end));
+
+  // show ends list (for reading only)
+  ends.forEach((e, i)=>{
+    const div = document.createElement("div");
+    div.className = "match-item";
+    div.innerHTML = `<div class="label">Ende ${i+1}</div><div>${e}</div>`;
+    endsRoot.appendChild(div);
+  });
+
+  matchPairs.forEach((p, i)=>{
+    const wrap = document.createElement("div");
+    wrap.className = "match-item";
+    const selId = `match-${i}`;
+    wrap.innerHTML = `
+      <div class="label">Start ${i+1}</div>
+      <div style="margin-bottom:8px;">${p.start}</div>
+      <select id="${selId}" aria-label="Satzende auswählen">
+        <option value="">Bitte Satzende auswählen …</option>
+      </select>
+    `;
+    const sel = $("select", wrap);
+    ends.forEach((e, idx)=>{
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `Ende ${idx+1}`;
+      sel.appendChild(opt);
+    });
+    startsRoot.appendChild(wrap);
+  });
+
+  $("#match-check").addEventListener("click", ()=>{
+    let filled = 0;
+    let correct = 0;
+    // map selected "Ende X" to actual end text via index in ends array
+    matchPairs.forEach((p, i)=>{
+      const sel = $(`#match-${i}`);
+      const v = sel.value;
+      if(v !== ""){
+        filled++;
+        const chosenEnd = ends[Number(v)];
+        if(chosenEnd === p.end) correct++;
+      }
+    });
+    const status = $("#match-status");
+    if(filled < matchPairs.length){
+      setPill(status, "warn", `Noch nicht alles verbunden. (${filled}/${matchPairs.length})`);
+    }else{
+      setPill(status, correct === matchPairs.length ? "ok" : "bad", `Richtig verbunden: ${correct}/${matchPairs.length}`);
+    }
+  }, { once:false });
+
+  $("#match-reset").addEventListener("click", ()=>{
+    matchPairs.forEach((_, i)=>{ $(`#match-${i}`).value = ""; });
+    setPill($("#match-status"), null, "Noch nicht geprüft.");
+  }, { once:false });
+}
+
+/* ========= Timelines ========= */
+function renderTimeline(rootId){
+  const root = $("#"+rootId);
+  root.innerHTML = "";
+  for(let i=0;i<7;i++){
+    const row = document.createElement("div");
+    row.className = "tl-row";
+    row.innerHTML = `
+      <input class="year" type="text" inputmode="numeric" placeholder="Jahr" aria-label="Jahr eingeben" />
+      <input class="event" type="text" placeholder="Information aus dem Text" aria-label="Information eingeben" />
+    `;
+    root.appendChild(row);
+  }
+}
+
+// expected: year exact, event must contain at least one required keyword/phrase
+const TL_EXPECT = {
+  goebbels: [
+    { year:"1897", must:["rheydt"] },
+    { year:"1926", must:["gauleiter","berlin"] },
+    { year:"1933", must:["reichsminister","propaganda"] },
+    { year:"1943", must:["18","februar","totalen krieg"] }, // allow "18 februar" in any form
+    { year:"1943", must:["sportpalast"] },
+    { year:"1945", must:["1","mai"] },
+    { year:"1945", must:["sechs","kinder"] }
+  ],
+  himmler: [
+    { year:"1900", must:["muenchen","munchen","münchen"] },
+    { year:"1929", must:["reichsfuehrer","reichsführer","ss"] },
+    { year:"1936", must:["chef","deutschen polizei"] },
+    { year:"1936", must:["17","juni"] },
+    { year:"1943", must:["reichsinnenminister"] },
+    { year:"1945", must:["23","mai"] },
+    { year:"1945", must:["zyankali","zyankalikapsel","cyanid","zyanid"] }
+  ]
+};
+
+function checkTimeline(rootId, statusId, key){
+  const rows = $$("#"+rootId+" .tl-row");
+  const entries = rows.map(r=>{
+    const y = $(".year", r).value.trim();
+    const e = $(".event", r).value.trim();
+    return {y, e};
+  }).filter(x=>x.y || x.e);
+
+  const status = $("#"+statusId);
+  if(entries.length < 7){
+    setPill(status, "warn", `Bitte 7 Einträge ausfüllen. (${entries.length}/7)`);
+    return;
+  }
+
+  // scoring: each expected item can be matched to at most one row (greedy)
+  const used = new Array(entries.length).fill(false);
+  let correct = 0;
+
+  TL_EXPECT[key].forEach(exp=>{
+    // find any unused row with same year and matching keywords
+    for(let i=0;i<entries.length;i++){
+      if(used[i]) continue;
+      if(entries[i].y !== exp.year) continue;
+      const ev = norm(entries[i].e);
+      const ok = exp.must.some(k => ev.includes(norm(k)));
+      // For Goebbels 1943 items we want more robust: accept if contains required tokens
+      const tokOk = exp.must.every(k => {
+        const nk = norm(k);
+        // if nk is a number like "18" or "1" allow contains
+        return ev.includes(nk);
+      });
+      // choose rule: if exp.must has many tokens, require all; otherwise require at least one
+      const pass = exp.must.length >= 3 ? tokOk : ok;
+      if(pass){
+        used[i]=true;
+        correct++;
+        break;
+      }
+    }
+  });
+
+  setPill(status, correct===7 ? "ok" : "bad", `Richtige Einträge: ${correct}/7`);
+}
+
+function resetTimeline(rootId, statusId){
+  $$("#"+rootId+" .tl-row").forEach(r=>{
+    $(".year", r).value = "";
+    $(".event", r).value = "";
+  });
+  setPill($("#"+statusId), null, "Noch nicht geprüft.");
+}
+
+/* ========= Statements Drag & Drop ========= */
+const STATEMENTS = [
+  // Goebbels (8)
+  { id:"s1",  text:"Steuerte öffentliche Darstellung über Presse, Rundfunk und Film und nutzte Massensuggestion.", who:"goebbels" },
+  { id:"s2",  text:"Hielt im Februar 1943 eine bekannte Rede, die den Durchhaltewillen zum „totalen Krieg“ anheizen sollte.", who:"goebbels" },
+  { id:"s3",  text:"War Propagandaminister und kontrollierte Kultur- und Medienbereiche des Regimes.", who:"goebbels" },
+  { id:"s4",  text:"Verbreitete antisemitische Hetze als „Feindbild“-Propaganda und rechtfertigte Ausgrenzung und Gewalt.", who:"goebbels" },
+  { id:"s5",  text:"Blieb bis zum Ende eng an Hitler gebunden und stellte Loyalität über Verantwortung.", who:"goebbels" },
+  { id:"s6",  text:"Inszenierte Zustimmung mit ausgewähltem Publikum und starken Emotionen.", who:"goebbels" },
+  { id:"s7",  text:"Hielt sich in den letzten Kriegstagen in Berlin auf und starb am 1. Mai 1945 durch Suizid.", who:"goebbels" },
+  { id:"s8",  text:"Seine Macht beruhte vor allem auf Kontrolle über Information, Bilder und Sprache.", who:"goebbels" },
+
+  // Himmler (8)
+  { id:"s9",  text:"Baute eine Parteiorganisation zu einem mächtigen Terrorapparat aus, der Verfolgung und Lager mitprägte.", who:"himmler" },
+  { id:"s10", text:"Wurde 1929 Reichsführer-SS und machte die SS zu einem zentralen Machtinstrument.", who:"himmler" },
+  { id:"s11", text:"Verband Polizei und SS enger, nachdem er am 17. Juni 1936 Chef der Deutschen Polizei wurde.", who:"himmler" },
+  { id:"s12", text:"Trug zentrale Verantwortung für die Umsetzung der nationalsozialistischen Rassenpolitik und den Holocaust.", who:"himmler" },
+  { id:"s13", text:"War ab 1943 Reichsinnenminister und gewann dadurch zusätzliche staatliche Kontrolle.", who:"himmler" },
+  { id:"s14", text:"Organisierte Überwachung, Verfolgung und Zwang mit einem Netz aus Polizei- und Geheimdienststrukturen.", who:"himmler" },
+  { id:"s15", text:"Versuchte gegen Kriegsende Kontakte zu Westalliierten, um sich zu retten.", who:"himmler" },
+  { id:"s16", text:"Wurde nach der Niederlage gefasst und tötete sich am 23. Mai 1945 mit einer Zyankalikapsel.", who:"himmler" }
+];
+
+function renderStatements(){
+  const pool = $("#stmt-pool");
+  pool.innerHTML = "";
+  const items = shuffle(STATEMENTS);
+  items.forEach(s=>{
+    const el = document.createElement("div");
+    el.className = "stmt";
+    el.draggable = true;
+    el.dataset.id = s.id;
+    el.dataset.who = s.who;
+    el.textContent = s.text;
+
+    el.addEventListener("dragstart", (ev)=>{
+      ev.dataTransfer.setData("text/plain", s.id);
+      ev.dataTransfer.effectAllowed = "move";
+    });
+
+    pool.appendChild(el);
+  });
+}
+
+function setupDropzones(){
+  $$(".dropzone").forEach(zone=>{
+    zone.addEventListener("dragover", (ev)=>{
+      ev.preventDefault();
+      ev.dataTransfer.dropEffect = "move";
+    });
+    zone.addEventListener("drop", (ev)=>{
+      ev.preventDefault();
+      const id = ev.dataTransfer.getData("text/plain");
+      const el = document.querySelector(`.stmt[data-id="${id}"]`);
+      if(!el) return;
+      $(".dz-items", zone).appendChild(el);
+    });
+  });
+
+  // allow dropping back to pool
+  const pool = $("#stmt-pool");
+  pool.addEventListener("dragover", (ev)=>ev.preventDefault());
+  pool.addEventListener("drop", (ev)=>{
+    ev.preventDefault();
+    const id = ev.dataTransfer.getData("text/plain");
+    const el = document.querySelector(`.stmt[data-id="${id}"]`);
+    if(!el) return;
+    pool.appendChild(el);
+  });
+}
+
+function checkStatements(){
+  const status = $("#stmt-status");
+  const poolCount = $$("#stmt-pool .stmt").length;
+  if(poolCount > 0){
+    setPill(status, "warn", `Bitte alle Aussagen zuordnen. (noch ${poolCount} im Pool)`);
+    return;
+  }
+  const g = $$("#zone-goebbels .stmt");
+  const h = $$("#zone-himmler .stmt");
+  let correct = 0;
+  const total = STATEMENTS.length;
+
+  g.forEach(el=>{ if(el.dataset.who === "goebbels") correct++; });
+  h.forEach(el=>{ if(el.dataset.who === "himmler") correct++; });
+
+  setPill(status, correct===total ? "ok" : "bad", `Richtig zugeordnet: ${correct}/${total}`);
+}
+
+function resetStatements(){
+  const pool = $("#stmt-pool");
+  // move everything back to pool
+  $$("#zone-goebbels .stmt, #zone-himmler .stmt").forEach(el=>pool.appendChild(el));
+  setPill($("#stmt-status"), null, "Noch nicht geprüft.");
+}
+
+/* ========= Init ========= */
+renderMCQ("mcq-goebbels","goebbels");
+renderMCQ("mcq-himmler","himmler");
+renderSA("sa-goebbels","goebbels");
+renderSA("sa-himmler","himmler");
+
+renderMatching();
+
+renderTimeline("tl-goebbels");
+renderTimeline("tl-himmler");
+
+$("#tl-check-goebbels").addEventListener("click", ()=>checkTimeline("tl-goebbels","tl-status-goebbels","goebbels"));
+$("#tl-reset-goebbels").addEventListener("click", ()=>resetTimeline("tl-goebbels","tl-status-goebbels"));
+
+$("#tl-check-himmler").addEventListener("click", ()=>checkTimeline("tl-himmler","tl-status-himmler","himmler"));
+$("#tl-reset-himmler").addEventListener("click", ()=>resetTimeline("tl-himmler","tl-status-himmler"));
+
+renderStatements();
+setupDropzones();
+$("#stmt-check").addEventListener("click", checkStatements);
+$("#stmt-reset").addEventListener("click", resetStatements);
+</script>
+</body>
+</html>
